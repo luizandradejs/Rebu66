@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebu66 - Controle de Viagens e Combustível</title>
+  
+  <!-- Estilo CSS Externo -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Scripts de Autenticação e API do Google -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+</head>
+<body>
+
+  <!-- Cabeçalho Principal -->
+  <header>
+    <div class="logo">Rebu66 🚗</div>
+    <div class="header-actions">
+      <!-- Alternador de Tema Claro / Escuro -->
+      <button class="btn-icon" id="themeToggle" title="Alternar Tema (Claro/Escuro)">🌙</button>
+      <!-- Botão de Login do Google -->
+      <button class="btn-secondary" id="googleBtn" onclick="handleGoogleAuth()">G Conectar</button>
+    </div>
+  </header>
+
+  <!-- Resumo de Métricas (Dashboard) -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Lucro Líquido</div>
+      <div class="stat-val positive" id="dashLucro">R$ 0,00</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Km Rodados</div>
+      <div class="stat-val" id="dashKm">0 km</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ganho / Hora</div>
+      <div class="stat-val" id="dashGanhoHora">R$ 0,00/h</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Custo / Km</div>
+      <div class="stat-val" id="dashCustoKm">R$ 0,00/km</div>
+    </div>
+  </div>
+
+  <!-- Formulário de Lançamento Diário -->
+  <div class="card">
+    <div class="card-title">Novo Registro Diário</div>
+    <form id="diarioForm">
+      
+      <div class="form-group">
+        <label for="data">Data</label>
+        <input type="date" id="data" required>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="horaInicio">Hora Inicial</label>
+          <input type="time" id="horaInicio" required>
+        </div>
+        <div class="form-group">
+          <label for="horaFim">Hora Final</label>
+          <input type="time" id="horaFim" required>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="kmInicio">Km Inicial</label>
+          <input type="number" id="kmInicio" placeholder="Ex: 140000" required>
+        </div>
+        <div class="form-group">
+          <label for="kmFim">Km Final</label>
+          <input type="number" id="kmFim" placeholder="Ex: 140250" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="faturamento">Faturamento Bruto (R$)</label>
+        <input type="number" step="0.01" id="faturamento" placeholder="0,00" required>
+      </div>
+
+      <!-- Seção de Combustível -->
+      <div class="card-title" style="font-size: 0.95rem; margin-top: 8px;">⛽ Abastecimento do Dia</div>
+      
+      <div class="grid-3">
+        <div class="form-group">
+          <label for="tipoCombustivel">Tipo</label>
+          <select id="tipoCombustivel">
+            <option value="Álcool">Álcool</option>
+            <option value="Gasolina">Gasolina</option>
+            <option value="GNV">GNV</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="valorCombustivel">Valor (R$)</label>
+          <input type="number" step="0.01" id="valorCombustivel" placeholder="0,00">
+        </div>
+        <div class="form-group">
+          <label for="litros">Litros</label>
+          <input type="number" step="0.01" id="litros" placeholder="0.0">
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Salvar Registro</button>
+    </form>
+  </div>
+
+  <!-- Histórico de Registros -->
+  <div class="card">
+    <div class="card-title">
+      Histórico de Lançamentos
+      <button class="btn-success" style="font-size: 0.75rem; padding: 6px 10px;" onclick="exportarCSV()">📥 Exportar CSV</button>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Km</th>
+            <th>Fat.</th>
+            <th>Lucro</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="historicoBody">
+          <!-- Linhas adicionadas via JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Lógica JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
